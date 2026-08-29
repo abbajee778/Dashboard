@@ -32,8 +32,23 @@ SELECT
 FROM public.page_views
 GROUP BY site_id;
 
--- You will need to create appropriate RLS policies.
--- For example, allowing inserts from the tracking API, but only reads from the dashboard owner.
--- Policy for inserting from the public (assuming Vercel API uses a Service Role Key, RLS can be bypassed for inserts).
--- If using anon key from Vercel API:
--- CREATE POLICY "Allow inserts from anyone" ON public.page_views FOR INSERT WITH CHECK (true);
+-- MVP policies: no authentication yet, so the dashboard (anon key) needs
+-- read/insert access to sites and read/insert access to page views.
+-- When Supabase Auth is added, replace these with user_id-scoped policies
+-- (sites.user_id -> auth.uid()) and let only the site owner read their views.
+
+CREATE POLICY "Allow public site reads"
+  ON public.sites FOR SELECT
+  USING (true);
+
+CREATE POLICY "Allow public site creation"
+  ON public.sites FOR INSERT
+  WITH CHECK (domain IS NOT NULL AND length(domain) > 0);
+
+CREATE POLICY "Allow public view inserts"
+  ON public.page_views FOR INSERT
+  WITH CHECK (true);
+
+CREATE POLICY "Allow public view reads"
+  ON public.page_views FOR SELECT
+  USING (true);
