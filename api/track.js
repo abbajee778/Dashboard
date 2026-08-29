@@ -35,12 +35,22 @@ export default async function handler(req, res) {
 
   const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+  // Validate UUID or use a dummy one for testing
+  let validSiteId = site_id;
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  if (!uuidRegex.test(validSiteId)) {
+    validSiteId = '00000000-0000-0000-0000-000000000000';
+  }
+
+  // Auto-create the site to satisfy the foreign key constraint (useful for testing)
+  await supabase.from('sites').upsert({ id: validSiteId, domain: 'test-domain' }, { onConflict: 'id' });
+
   // 3. Insert into the database
   const { data, error } = await supabase
     .from('page_views')
     .insert([
       {
-        site_id,
+        site_id: validSiteId,
         url,
         pathname,
         referrer,

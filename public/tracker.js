@@ -1,11 +1,19 @@
 (function() {
   'use strict';
 
-  // FounderStats Tracker snippet
-  // Usage: <script src="https://your-vercel-app.vercel.app/tracker.js" data-site="YOUR-SITE-ID" defer></script>
+  function getEndpoint() {
+    const scripts = document.getElementsByTagName('script');
+    for (let i = 0; i < scripts.length; i++) {
+      const src = scripts[i].getAttribute('src');
+      if (src && src.includes('tracker.js')) {
+        const url = new URL(src, window.location.href);
+        return url.origin + '/api/track';
+      }
+    }
+    return 'http://localhost:5173/api/track'; // Local fallback
+  }
 
-  const endpoint = 'https://YOUR_VERCEL_DOMAIN.vercel.app/api/track'; // Update this to your deployed dashboard domain!
-  // For local testing: const endpoint = 'http://localhost:5173/api/track'; 
+  const endpoint = getEndpoint();
 
   function generateVisitorId() {
     return 'v_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
