@@ -9,14 +9,27 @@ const mockData = [
   { name: '/about', views: 18 },
 ];
 
-const PageViewsChart = ({ data = mockData }) => {
+const PageViewsChart = ({ data }) => {
+  const chartData = data === undefined ? mockData : data;
+
+  if (chartData.length === 0) {
+    return (
+      <div className="bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] p-6 border border-gray-100 h-96 flex flex-col items-center justify-center text-center">
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">Top Pages</h3>
+        <p className="text-gray-500 text-sm px-8">
+          No data yet. Add the tracking snippet to your site to start collecting views.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] p-6 border border-gray-100 h-96 flex flex-col">
       <h3 className="text-lg font-semibold text-gray-800 mb-4">Top Pages</h3>
       <div className="flex-1 w-full h-full min-h-0">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={data}
+            data={chartData}
             layout="vertical"
             margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
           >
@@ -35,7 +48,7 @@ const PageViewsChart = ({ data = mockData }) => {
               contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 15px -3px rgba(0,0,0,0.1)' }}
             />
             <Bar dataKey="views" radius={[0, 4, 4, 0]} barSize={24}>
-              {data.map((entry, index) => (
+              {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={index === 0 ? '#8B5CF6' : '#C4B5FD'} />
               ))}
             </Bar>

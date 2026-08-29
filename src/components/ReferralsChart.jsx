@@ -11,7 +11,20 @@ const mockData = [
 
 const COLORS = ['#8B5CF6', '#C4B5FD', '#F59E0B', '#3B82F6', '#9CA3AF'];
 
-const ReferralsChart = ({ data = mockData }) => {
+const ReferralsChart = ({ data }) => {
+  const chartData = data === undefined ? mockData : data;
+
+  if (chartData.length === 0) {
+    return (
+      <div className="bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] p-6 border border-gray-100 h-96 flex flex-col items-center justify-center text-center">
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">Top Referral Sources</h3>
+        <p className="text-gray-500 text-sm px-8">
+          No data yet. Add the tracking snippet to your site to start collecting views.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] p-6 border border-gray-100 h-96 flex flex-col">
       <h3 className="text-lg font-semibold text-gray-800 mb-4">Top Referral Sources</h3>
@@ -19,7 +32,7 @@ const ReferralsChart = ({ data = mockData }) => {
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={data}
+              data={chartData}
               cx="50%"
               cy="50%"
               innerRadius={80}
@@ -28,7 +41,7 @@ const ReferralsChart = ({ data = mockData }) => {
               dataKey="value"
               stroke="none"
             >
-              {data.map((entry, index) => (
+              {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
