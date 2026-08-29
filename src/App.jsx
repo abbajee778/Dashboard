@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { LayoutDashboard, Plus, UserCircle, Activity } from 'lucide-react';
+import { Plus, UserCircle, Activity } from 'lucide-react';
 import MetricCard from './components/MetricCard';
 import ReferralsChart from './components/ReferralsChart';
 import PageViewsChart from './components/PageViewsChart';
 import { supabase, hasValidSupabaseEnv } from './lib/supabase';
 
 function App() {
-  const [loading, setLoading] = useState(hasValidSupabaseEnv);
   const [metrics, setMetrics] = useState({
     today: 0,
     thisWeek: 0,
@@ -20,7 +19,6 @@ function App() {
       if (!hasValidSupabaseEnv) return;
       
       try {
-        setLoading(true);
         // Replace with actual site ID logic later
         // Fetch real data from Supabase page_views table
         // This is a simplified aggregate fetch logic
@@ -67,7 +65,7 @@ function App() {
                 else if (hostname.includes('twitter') || hostname.includes('t.co')) refName = 'Twitter/X';
                 else if (hostname.includes('linkedin')) refName = 'LinkedIn';
                 else refName = 'Other';
-              } catch (e) {
+              } catch {
                 refName = 'Other';
               }
             }
@@ -95,8 +93,6 @@ function App() {
         }
       } catch (error) {
         console.error("Error fetching dashboard data:", error);
-      } finally {
-        setLoading(false);
       }
     }
 

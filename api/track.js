@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   await supabase.from('sites').upsert({ id: validSiteId, domain: 'test-domain' }, { onConflict: 'id' });
 
   // 3. Insert into the database
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('page_views')
     .insert([
       {

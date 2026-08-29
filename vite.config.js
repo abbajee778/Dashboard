@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
             req.on('data', chunk => { body += chunk.toString(); });
             req.on('end', async () => {
               if (body) {
-                try { req.body = JSON.parse(body); } catch(e) {}
+                try { req.body = JSON.parse(body); } catch {}
               }
               await trackHandler(req, res);
             });
